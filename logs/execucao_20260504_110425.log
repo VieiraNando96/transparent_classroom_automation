@@ -1,0 +1,14 @@
+2026-05-04 11:04:25 | INFO     | transparent_classroom_automation | Log inicializado em: D:\transparent_classroom_automation\logs\execucao_20260504_110425.log
+2026-05-04 11:04:25 | INFO     | transparent_classroom_automation | Carregando hierarquia do Excel: dados\waseca_transparent_classroom_lessons.xlsx
+2026-05-04 11:04:25 | INFO     | transparent_classroom_automation | Total de grupos pai encontrados: 9
+2026-05-04 11:04:26 | INFO     | transparent_classroom_automation | Abrindo URL: https://www.transparentclassroom.com/s/4650/classrooms/34567/progress?locale=pt
+2026-05-04 11:04:32 | INFO     | transparent_classroom_automation | Iniciando autenticação do usuário...
+2026-05-04 11:04:40 | INFO     | transparent_classroom_automation | Navegando para Lições > Waseca Cabinet...
+2026-05-04 11:04:45 | INFO     | transparent_classroom_automation | === Processando grupo pai: Red ===
+2026-05-04 11:04:45 | INFO     | transparent_classroom_automation | Abrindo grupo pai: Red
+2026-05-04 11:04:50 | WARNING  | transparent_classroom_automation | Subgrupo já existe, ignorando: Red 1 Short a (bat, cat, mat...)
+2026-05-04 11:04:50 | INFO     | transparent_classroom_automation | Abrindo subgrupo: Red 1 Short a (bat, cat, mat...)
+2026-05-04 11:04:59 | WARNING  | transparent_classroom_automation | Lição já existe, ignorando: Red 1 - Encoding (movable alphabet)
+2026-05-04 11:04:59 | INFO     | transparent_classroom_automation | Lição duplicada ignorada: Red 1 - Encoding (movable alphabet)
+2026-05-04 11:05:03 | WARNING  | transparent_classroom_automation | Lição já existe, ignorando: Red 1 - Label Reading (match labels to picture cards)
+2026-05-04 11:05:03 | INFO     | transparent_classroom_automation | Lição duplicada ignorada: Red 1 - Label Reading (match labels to picture cards)
