@@ -93,7 +93,7 @@ async def criar_subgrupo(page: Page, nome_subgrupo: str, logger: logging.Logger)
             await page.locator(SELECTOR_BTN_TEXT, has_text=TEXTO_ADICIONAR_GRUPO).first.click()
 
         await campo_nome.fill(nome_subgrupo)
-        await page.locator("span.Btn__text", has_text=TEXTO_SALVAR).click()
+        await page.locator(SELECTOR_BTN_TEXT, has_text=TEXTO_SALVAR).click()
         await _aguardar_renderizacao(page)
         return True
     except PlaywrightError as exc:
@@ -129,7 +129,7 @@ async def criar_licao(page: Page, nome_licao: str, logger: logging.Logger) -> bo
         input_licao = page.locator(SELECTOR_INPUT_NOVA_LICAO)
 
         if not await input_licao.is_visible():
-            await page.locator("span.Btn__text", has_text=TEXTO_ADICIONAR_LICAO).click()
+            await page.locator(SELECTOR_BTN_TEXT, has_text=TEXTO_ADICIONAR_LICAO).click()
 
         await input_licao.fill(nome_licao)
 
