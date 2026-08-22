@@ -12,7 +12,6 @@ import asyncio
 import logging
 from datetime import datetime
 
-from playwright.async_api import TimeoutError as PlaywrightTimeoutError
 from playwright.async_api import async_playwright
 
 from config import (
@@ -96,9 +95,6 @@ async def processar_subgrupo(
                 await abrir_licao(page, licao.nome, logger)
                 await cadastrar_descricao_licao(page, licao.descricao, logger)
 
-                # Retorna da visão da lição para a listagem de lições no subgrupo
-                #await voltar_um_nivel(page, logger)
-
             except NavegacaoErro as exc:
                 logger.exception(
                     "Erro ao processar lição '%s' do subgrupo '%s': %s",
@@ -145,19 +141,15 @@ async def executar() -> None:
             for grupo_pai, subgrupos in hierarquia.items():
                 logger.info("=== Processando grupo pai: %s ===", grupo_pai)
 
-                # Reabre Waseca Cabinet para garantir estado consistente entre grupos
-                #await selecionar_waseca_cabinet(page, logger)
                 await abrir_grupo_pai(page, grupo_pai, logger)
 
                 for nome_subgrupo, licoes in subgrupos.items():
                     await processar_subgrupo(page, grupo_pai, nome_subgrupo, licoes, logger)
 
-                # Volta para raiz (Waseca Cabinet)
-                #await voltar_um_nivel(page, logger)
 
             logger.info("Execução concluída com sucesso.")
 
-        except (NavegacaoErro, PlaywrightTimeoutError, Exception) as exc:
+        except Exception as exc:
             logger.exception("Falha geral na execução da automação: %s", exc)
             raise
         finally:
