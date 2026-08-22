@@ -44,4 +44,24 @@ SELECTOR_TEXTAREA_DESCRICAO = os.getenv("SELECTOR_TEXTAREA_DESCRICAO")
 
 TEXTO_ADICIONAR_GRUPO = os.getenv("TEXTO_ADICIONAR_GRUPO")
 TEXTO_ADICIONAR_LICAO = os.getenv("TEXTO_ADICIONAR_LICAO")
+
+def validar_configuracoes() -> None:
+    """Valida as variáveis de ambiente obrigatórias para execução."""
+    variaveis_obrigatorias = {
+        "URL": URL_SITE,
+        "USUARIO": USUARIO,
+        "SENHA": SENHA,
+    }
+
+    ausentes = [
+        nome
+        for nome, valor in variaveis_obrigatorias.items()
+        if not valor
+    ]
+
+    if ausentes:
+        raise RuntimeError(
+            f"Variáveis de ambiente obrigatórias não configuradas: "
+            f"{', '.join(ausentes)}"
+        )
 TEXTO_SALVAR = os.getenv("TEXTO_SALVAR")
