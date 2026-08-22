@@ -1,5 +1,6 @@
-.env
-logs/
-dados/
 __pycache__/
-*.log
+*.py[cod]
+.env
+.venv/
+dados/
+logs/
