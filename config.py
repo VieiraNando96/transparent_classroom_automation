@@ -14,7 +14,7 @@ SENHA = os.getenv("SENHA")
 
 # --- Arquivos ---
 BASE_DIR = Path(__file__).resolve().parent
-ARQUIVO_EXCEL = Path("./dados/waseca_transparent_classroom_lessons.xlsx")
+ARQUIVO_EXCEL = BASE_DIR / "dados" / "waseca_transparent_classroom_lessons.xlsx"
 PASTA_LOGS = BASE_DIR / "logs"
 
 # --- Execução Playwright ---
