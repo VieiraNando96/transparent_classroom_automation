@@ -24,8 +24,10 @@ from config import (
     SLOW_MO_MS,
     URL_SITE,
     USUARIO,
+    validar_configuracoes
 )
 from etl import Licao, carregar_hierarquia
+
 from navegacao import (
     NavegacaoErro,
     abrir_grupo_pai,
@@ -119,6 +121,8 @@ async def processar_subgrupo(
 async def executar() -> None:
     """Execução principal do robô."""
     logger = configurar_logger()
+
+    validar_configuracoes()
 
     logger.info("Carregando hierarquia do Excel: %s", ARQUIVO_EXCEL)
     hierarquia = carregar_hierarquia(ARQUIVO_EXCEL)
